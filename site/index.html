@@ -5,18 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La maison en 3D</title>
   <meta name="description" content="Une maison à parcourir pièce par pièce. Démonstration ouverte à tous ; la vraie maison est réservée aux personnes invitées.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0b0c0c">
+  <meta name="theme-color" content="#efe8da">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="heures.js" type="module"></script>
 </head>
 <body>
-  <!-- Page publique : l'image vient de la démonstration, rien de la vraie maison ici. -->
-  <img class="vue" src="maison.webp" width="1600" height="1000" alt="" fetchpriority="high">
+  <!-- Page publique : les images viennent de la démonstration, rien de la vraie maison ici. -->
+  <div class="vue" aria-hidden="true">
+    <div class="scene">
+      <img src="jour.webp" width="1600" height="1000" alt="" fetchpriority="high">
+      <img class="couchant" src="couchant.webp" width="1600" height="1000" alt="" fetchpriority="low">
+      <img class="nuit" src="nuit.webp" width="1600" height="1000" alt="" fetchpriority="low">
+      <div class="or"></div>
+      <div class="nuages"></div>
+      <div class="lampe"></div>
+    </div>
+  </div>
+  <div class="heures" hidden>
+    <input id="heure" type="range" min="0" max="1" step="0.005" value="0" aria-label="Heure de la journée" aria-valuetext="13 h, plein jour">
+    <output for="heure" aria-hidden="true">13 h 00</output>
+  </div>
   <main>
-    <h1>La maison <em>en 3D</em></h1>
+    <h1><span>La maison</span> <em>en 3D</em></h1>
     <p class="intro">Une maison à parcourir pièce par pièce, avec son carnet de tous les jours.</p>
     <div class="choix">
       <a class="bouton plein" href="https://mister-guiiug.github.io/mister-house-demo/">Voir la démo</a>
