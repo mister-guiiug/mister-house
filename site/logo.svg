@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="La maison">
+  <rect width="512" height="512" rx="112" fill="#0f1626"/>
+  <g fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 252 L256 100 L424 252"/>
+    <path d="M136 252 V330 C136 388 176 420 222 420"/>
+    <path d="M376 252 V330 C376 388 336 420 290 420"/>
+    <path d="M222 306 V366"/>
+    <path d="M290 306 V366"/>
+  </g>
+  <circle cx="222" cy="246" r="24" fill="#f5a04a"/>
+  <circle cx="290" cy="246" r="24" fill="#f5a04a"/>
+</svg>

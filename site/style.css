@@ -1,0 +1,41 @@
+/* Page d'accueil : mêmes couleurs et caractères que la démonstration. */
+:root {
+  --fond: #0b0c0c; --encre: #efe9dd; --doux: #b5ae9f; --trait: #4a4a40; --laiton: #d0aa62;
+  --titre: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --texte: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100svh; background: var(--fond); color: var(--encre); font: 1rem/1.55 var(--texte); }
+main { padding: 0 1.5rem 2.5rem; max-width: 34rem; margin: 0 auto; }
+
+/* Téléphone : la maison en haut, le texte dessous. */
+.vue { display: block; width: 100%; height: 44svh; object-fit: cover; object-position: 86% 45%;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+h1 { font: 500 clamp(2.5rem, 11vw, 4.5rem)/1.02 var(--titre); letter-spacing: -.01em; text-wrap: balance; }
+h1 em { color: var(--laiton); white-space: nowrap; }
+.intro { margin-top: .9rem; font-size: 1.125rem; text-wrap: pretty; }
+.choix { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 1.5rem; }
+.bouton { flex: 1 1 10rem; padding: .85rem 1.25rem; border: 1px solid var(--trait); border-radius: 10px; background: rgb(11 12 12 / .6);
+  color: var(--encre); font-weight: 600; text-align: center; text-decoration: none; }
+.bouton:hover { border-color: var(--laiton); }
+.plein { border-color: var(--laiton); background: var(--laiton); color: #1b1408; }
+.plein:hover { background: #dfbd7c; }
+.bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+.aide { color: var(--doux); font-size: .9375rem; text-wrap: pretty; }
+.aide + .aide { margin-top: .5rem; }
+.aide strong { color: var(--encre); font-weight: 600; }
+
+/* Écran large, ou téléphone couché : la maison occupe tout, le texte se pose à gauche. */
+@media (min-width: 56rem), (orientation: landscape) and (max-height: 30rem) {
+  body { display: grid; align-items: center; }
+  .vue { position: fixed; inset: 0; width: 100%; height: 100%; object-position: 50% 50%; z-index: -1;
+    -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 62%); mask-image: linear-gradient(90deg, transparent 18%, #000 62%); }
+  main { width: min(30rem, 46vw); margin: 0 0 0 clamp(1.5rem, 7vw, 8rem); padding: 2rem 0; }
+}
+@media (orientation: landscape) and (max-height: 30rem) {
+  h1 { font-size: 2.5rem; }
+  .intro { font-size: 1rem; }
+  .choix { margin: 1.1rem 0 1rem; }
+  .aide { font-size: .875rem; }
+}
