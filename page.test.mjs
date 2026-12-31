@@ -34,3 +34,8 @@ test('le curseur est nommé, et les mouvements réduits sont respectés', () => 
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(js, /prefers-reduced-motion: reduce/);
 });
+
+test('rien ne se déplace au passage de la souris', () => {
+  assert.ok(!/pointermove|mousemove/.test(js));
+  for (const [, regle] of css.matchAll(/:(?:hover|active)\s*\{([^}]*)\}/g)) assert.ok(!/translate|transform|scale/.test(regle), regle);
+});
