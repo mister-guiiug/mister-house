@@ -48,15 +48,6 @@ function passerLaJournee() {
 curseur.addEventListener('input', () => { arreter(); afficher(+curseur.value); });
 for (const geste of ['pointerdown', 'keydown']) boite.addEventListener(geste, arreter);
 
-// le regard suit un peu la souris ; rien sur un écran tactile
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  addEventListener('pointermove', (e) => {
-    if (calme.matches) return;
-    vue.style.setProperty('--px', (0.5 - e.clientX / innerWidth).toFixed(3));
-    vue.style.setProperty('--py', (0.5 - e.clientY / innerHeight).toFixed(3));
-  }, { passive: true });
-}
-
 // le curseur n'apparaît qu'avec ses trois images : s'il en manque une, la page reste en plein jour
 Promise.all([...vue.querySelectorAll('img')].map((i) => i.decode())).then(() => {
   boite.hidden = false;
