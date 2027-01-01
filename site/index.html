@@ -22,18 +22,25 @@
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icone.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="rendu.js">
   <script src="heures.js" type="module"></script>
 </head>
 <body>
   <!-- Page publique : les images viennent de la démonstration, rien de la vraie maison ici. -->
   <div class="vue" aria-hidden="true">
     <div class="scene">
-      <img src="jour.webp" width="1600" height="1000" alt="" fetchpriority="high">
-      <img class="couchant" src="couchant.webp" width="1600" height="1000" alt="" fetchpriority="low">
-      <img class="nuit" src="nuit.webp" width="1600" height="1000" alt="" fetchpriority="low">
-      <div class="or"></div>
-      <div class="nuages"></div>
-      <div class="lampe"></div>
+      <!-- heures.js charge ces images dans l'ordre utile à l'heure qu'il est ; les trois dernières ne servent qu'à rendu.js -->
+      <noscript><img src="jour.webp" width="1600" height="1000" alt=""></noscript>
+      <img class="jour" data-src="jour.webp" width="1600" height="1000" alt="">
+      <img class="couchant" data-src="couchant.webp" width="1600" height="1000" alt="">
+      <img class="bleue" data-src="bleue.webp" width="1600" height="1000" alt="">
+      <img class="nuit" data-src="nuit.webp" width="1600" height="1000" alt="">
+      <img class="lampes" data-src="lampes.webp" width="1600" height="1000" alt="">
+      <img class="halo" data-src="halo.webp" width="400" height="250" alt="">
+      <canvas width="1600" height="1000"></canvas>
+      <img class="apres-midi" data-src="apres-midi.webp" width="1600" height="1000" alt="" hidden>
+      <img class="soir" data-src="soir.webp" width="1600" height="1000" alt="" hidden>
+      <img class="relief" data-src="relief.webp" width="800" height="2000" alt="" hidden>
     </div>
   </div>
   <div class="heures" hidden>
