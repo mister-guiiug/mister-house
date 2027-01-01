@@ -23,9 +23,10 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test
+      - run: node versionner.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: _site
 
   publier:
     name: Publier

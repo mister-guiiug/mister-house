@@ -9,7 +9,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#efe8da">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="La maison en 3D">
+  <meta property="og:description" content="Une maison à parcourir pièce par pièce. Démonstration ouverte à tous.">
+  <meta property="og:url" content="https://mister-guiiug.github.io/mister-house/">
+  <meta property="og:image" content="https://mister-guiiug.github.io/mister-house/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La maison vue de haut, la nuit, toit enlevé et lumières allumées">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone.png">
   <link rel="stylesheet" href="style.css">
   <script src="heures.js" type="module"></script>
 </head>
@@ -36,8 +47,20 @@
       <a class="bouton plein" href="https://mister-guiiug.github.io/mister-house-demo/">Voir la démo</a>
       <a class="bouton" href="https://mister-house-private.pages.dev/">Se connecter</a>
     </div>
-    <p class="aide"><strong>Démo</strong> : ouverte à tous, avec une famille et une adresse inventées.</p>
+    <p class="aide"><strong>Démo</strong> : ouverte à tous, avec une famille et une adresse inventées. Choisissez une pièce sur l’image pour y entrer directement.</p>
     <p class="aide"><strong>Connexion</strong> : réservée aux personnes invitées. Un compte Google ou un code envoyé par e-mail suffit, si votre adresse est sur la liste.</p>
   </main>
+  <!-- après les deux boutons, pour que le clavier passe d'abord par eux ; les places sont dans style.css -->
+  <nav class="pieces" aria-label="Ouvrir une pièce dans la démo">
+    <ul>
+      <li><a href="https://mister-guiiug.github.io/mister-house-demo/#piece=bureau" aria-label="Salle de jeux">Jeux</a></li>
+      <li><a href="https://mister-guiiug.github.io/mister-house-demo/#piece=ch1" aria-label="Chambre de Zoé">Zoé</a></li>
+      <li><a href="https://mister-guiiug.github.io/mister-house-demo/#piece=ch2" aria-label="Chambre de Léo">Léo</a></li>
+      <li><a href="https://mister-guiiug.github.io/mister-house-demo/#piece=ch3" aria-label="Chambre des parents">Parents</a></li>
+      <li><a href="https://mister-guiiug.github.io/mister-house-demo/#piece=sdb" aria-label="Salle de bains">Bains</a></li>
+      <li><a href="https://mister-guiiug.github.io/mister-house-demo/#piece=sejour">Séjour</a></li>
+      <li><a href="https://mister-guiiug.github.io/mister-house-demo/#piece=cuisine">Cuisine</a></li>
+    </ul>
+  </nav>
 </body>
 </html>
