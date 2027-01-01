@@ -16,15 +16,25 @@ pourcentage de l'image, dans `style.css` : elles sont à revoir si le cadrage de
 
 ## Curseur jour / nuit
 
-Trois vues de la démonstration, prises au même cadrage le 21 juin (`jour.webp` à 13 h, `couchant.webp` à 20 h 45, `nuit.webp` à
-23 h), sont fondues l'une dans l'autre par `heures.js`. La page s'ouvre à l'heure
-qu'il est : plein jour le matin, nuit de 23 h à 6 h. À la première visite, la journée défile d'abord en entier ; toucher le curseur
-rend la main. La page est claire le jour, foncée la nuit.
+La page s'ouvre à l'heure qu'il est, entre 13 h et 23 h : plein jour le matin, nuit de 23 h à 6 h. À la première visite, la journée
+défile d'abord en entier ; toucher le curseur rend la main. La page est claire le jour, foncée la nuit.
+
+Six vues de la démonstration, prises par la même caméra le 21 juin, sont fondues l'une dans l'autre : 13 h, 17 h, 19 h 30, 20 h 45,
+22 h (`bleue.webp`, lampes éteintes) et 23 h (`nuit.webp`, lampes éteintes). La lumière des lampes est à part (`lampes.webp`, et son
+halo) : elle s'ajoute, ce qui permet d'allumer les pièces une à une avant la nuit.
+
+- `heures.js` : le curseur, et l'ordre de chargement. L'image utile à l'heure qu'il est vient en premier ; les vues de 17 h et 19 h 30
+  viennent après l'affichage, et pas du tout si le navigateur demande d'économiser les données.
+- `rendu.js` : le rendu WebGL 2, sans bibliothèque. Mélange en lumière linéaire, étalonnage, ombres de nuages, reflets du couchant sur
+  les vitres, lueur du téléviseur, grain, et relief : `relief.webp` donne la profondeur de chaque point, et la caméra dérive
+  lentement. Les repères des pièces suivent. Rien ne suit la souris, et rien ne se dessine quand la page est cachée.
+- Un appareil qui peine dessine plus petit, puis seulement aux gestes. Sans WebGL 2, les images se superposent simplement (`style.css`).
 
 - Le navigateur retient seulement que la journée a déjà défilé (`mister-house:journee-vue`). Rien n'est envoyé.
 - Sans script, la page reste en plein jour, avec ses deux boutons.
-- Avec « réduire les animations » dans le système, rien ne bouge tout seul ; le curseur reste utilisable.
-- Pour refaire les vues, garder exactement le même cadrage pour les trois, en 1600 × 1000.
+- Avec « réduire les animations » dans le système, rien ne bouge tout seul et le relief est coupé ; le curseur reste utilisable.
+- `vues.mjs` refait toutes ces images depuis la démonstration publique, en moins d'une minute (Chrome et une carte graphique) :
+  `mkdir -p _agent && cd _agent && npm i --no-save playwright-core && node ../vues.mjs`. À relancer si la démonstration change.
 - `partage.jpg` (1200 × 630) est l'aperçu affiché quand on partage le lien : la vue de nuit et le titre.
 
 Les images viennent de la démonstration : ne rien mettre ici de la vraie maison, ce dépôt est public.
